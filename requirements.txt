@@ -1,0 +1,9 @@
+google-genai
+python-dotenv
+requests
+beautifulsoup4
+trafilatura
+tavily-python
+pydantic
+rich
+pytest
