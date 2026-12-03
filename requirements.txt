@@ -3,7 +3,7 @@ python-dotenv
 requests
 beautifulsoup4
 trafilatura
-tavily-python
+TANVILY-python
 pydantic
 rich
 pytest
