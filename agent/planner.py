@@ -6,16 +6,16 @@ from agent.llm import ask_llm
 class rearchplan(BaseModel):
     topic: str = Field(
         min_length=3,
-        description="The original resarch topic"
+        description="The original research topic"
     )
     sub_questions: list[str]= Field(
         min_length=3,
         max_length=5,
-        description="Three to five resarch questions"
+        description="Three to five research questions"
     )
-    sub_strategy: str = Field(
+    research_strategy: str = Field(
         min_length=10,
-        description="A short explanation of the resarch appraoch"
+        description="A short explanation of the research appraoch"
     )
     @field_validator("sub_questions")
     @classmethod 
@@ -29,30 +29,35 @@ class rearchplan(BaseModel):
 
 def generate_plan(topic):
     if not topic or len(topic.strip())<3:
-        raise ValueError("Please provide valid resarch topic")
+        raise ValueError("Please provide valid research topic")
     prompt = f"""
- You are an expert resarch planner.
- Your task is to break user's research topic into the 3 to 5 specific, independent resarch questions.
- Resarch topic: {topic}
- Requirements:
- 1. Cover the most important aspect of the topic.
- 2. Avoid dublicate questions.
- 3. Make every questions clear and resarchable.
- 4. Questions should help to produce a comprehensive workflow.
- 5. Return only valid JSON.
- 6. Do not markdown code fences.
+You are an expert research planner.
 
- Use exactly this JSON structure:
- {{
-    "topic":"Original resarch topic",
-    "sub_questions":[
-        "Resarch question 1",
-        "Resarch question 2",
-        "Resarch question 3"
+Create a detailed research plan for this topic:
+
+{topic}
+
+Return ONLY valid JSON.
+Do not include markdown or explanations outside the JSON.
+
+The JSON must contain exactly these fields:
+
+{{
+    "topic": "The research topic",
+    "sub_questions": [
+        "First research question",
+        "Second research question",
+        "Third research question"
     ],
-    "sub_strategy":"Brief resaarch approach"
- }}
- """
+    "research_strategy": "Explain how to research this topic, including sources to use, evidence to collect, and how to compare findings."
+}}
+
+Important requirements:
+1. Generate between 3 and 5 sub_questions.
+2. Always include research_strategy.
+3. Do not omit any required field.
+4. Ensure the JSON is valid.
+"""
     response = ask_llm(prompt)
     try:
         decoder = json.JSONDecoder()
@@ -67,5 +72,5 @@ def generate_plan(topic):
         validate_plan = rearchplan.model_validate(plane_date)
         return validate_plan
     except Exception as error:
-        raise ValueError(f"Resarch validation failed: {error}")from error    
+        raise ValueError(f"research validation failed: {error}")from error    
     

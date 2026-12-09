@@ -4,8 +4,8 @@ def main():
     print("="*45)
     print("         AI Research Plan")
     print("="*45)
-    topic = input("\nEnter your Resarch Topic: ")
-    print("Generating Resarch Plan...")
+    topic = input("\nEnter your research Topic: ")
+    print("Generating research Plan...")
     try:
         plan = generate_plan(topic)
         print("\nResarch Plan")
